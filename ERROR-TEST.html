@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Error Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; }
+        .error { color: #ff5555; background: #3d1f1f; padding: 15px; margin: 10px 0; border-left: 4px solid #ff5555; }
+        .success { color: #50fa7b; background: #1f3d1f; padding: 15px; margin: 10px 0; border-left: 4px solid #50fa7b; }
+        pre { background: #282a36; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔍 JavaScript Load Test</h1>
+    <div id="status">⏳ Testing...</div>
+    <div id="errors"></div>
+    <div id="functions"></div>
+    
+    <script>
+        // Capture errors
+        window.onerror = function(message, source, lineno, colno, error) {
+            document.getElementById('status').innerHTML = '<div class="error">❌ JAVASCRIPT ERROR DETECTED</div>';
+            document.getElementById('errors').innerHTML = `
+                <div class="error">
+                    <strong>Error:</strong> ${message}<br>
+                    <strong>File:</strong> ${source}<br>
+                    <strong>Line:</strong> ${lineno}, Column: ${colno}<br>
+                    <strong>Stack:</strong><pre>${error ? error.stack : 'No stack trace'}</pre>
+                </div>
+            `;
+            return true;
+        };
+    </script>
+    
+    <!-- Load the app.js file -->
+    <script src="app.js"></script>
+    
+    <script>
+        // If we get here, the file loaded successfully
+        setTimeout(() => {
+            const statusDiv = document.getElementById('status');
+            const functionsDiv = document.getElementById('functions');
+            
+            // Check if key functions exist
+            const testFunctions = [
+                'showLaws', 'showCases', 'showLawyers', 'toggleTheme',
+                'setLanguage', 'startVoiceSearch', 'showAIAdvice'
+            ];
+            
+            let found = 0;
+            let missing = [];
+            
+            testFunctions.forEach(func => {
+                if (typeof window[func] === 'function') {
+                    found++;
+                } else {
+                    missing.push(func);
+                }
+            });
+            
+            if (found === testFunctions.length) {
+                statusDiv.innerHTML = '<div class="success">✅ ALL TESTS PASSED - app.js loaded successfully!</div>';
+                functionsDiv.innerHTML = `
+                    <div class="success">
+                        <strong>Functions found:</strong> ${found}/${testFunctions.length}<br>
+                        All critical functions are available.
+                    </div>
+                `;
+            } else {
+                statusDiv.innerHTML = '<div class="error">⚠️ PARTIAL LOAD - Some functions missing</div>';
+                functionsDiv.innerHTML = `
+                    <div class="error">
+                        <strong>Functions found:</strong> ${found}/${testFunctions.length}<br>
+                        <strong>Missing:</strong> ${missing.join(', ')}
+                    </div>
+                `;
+            }
+        }, 100);
+    </script>
+</body>
+</html>

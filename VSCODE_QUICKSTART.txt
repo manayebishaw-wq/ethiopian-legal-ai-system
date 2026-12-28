@@ -1,0 +1,114 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║           🚀 RUN MOBILE APP IN VS CODE - 4 STEPS              ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+STEP 1: OPEN FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open VS Code
+2. File → Open Folder
+3. Select: 
+   c:\Users\hp\Desktop\Projects\legal pro\ethiopian-legal-ai-system\mobile
+4. Click: Select Folder
+
+
+STEP 2: OPEN TERMINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Press: Ctrl + ` (backtick key, below Esc)
+
+You'll see PowerShell terminal at bottom
+
+
+STEP 3: INSTALL DEPENDENCIES (First Time Only)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Type in terminal:
+   flutter pub get
+
+Press Enter, wait for "Got dependencies!"
+
+
+STEP 4: RUN THE APP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Type in terminal:
+   flutter run -d chrome
+
+Press Enter
+
+⏳ Wait 30-90 seconds
+✅ Chrome opens automatically at http://localhost:8080
+
+
+╔════════════════════════════════════════════════════════════════╗
+║                     🎉 THAT'S IT! 🎉                          ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+WHILE APP IS RUNNING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ HOT RELOAD
+   • Change any .dart file
+   • Press Ctrl+S (Save)
+   • App updates automatically!
+
+🔄 MANUAL RELOAD
+   • Press 'r' in terminal
+
+🛑 STOP APP
+   • Press 'q' in terminal
+
+
+KEYBOARD SHORTCUTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ctrl + `         →  Open Terminal
+F5               →  Start Debugging
+Ctrl+S           →  Save & Hot Reload
+Ctrl+P           →  Quick Open File
+Ctrl+Shift+P     →  Command Palette
+
+
+TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "flutter: command not found"
+   Fix: Restart VS Code
+
+❌ "No devices found"
+   Fix: flutter config --enable-web
+
+❌ Dependencies error
+   Fix: flutter clean && flutter pub get
+
+❌ Port already in use
+   Fix: Press 'q' to stop, then run again
+
+
+WHAT YOU'LL SEE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Dark gradient background
+✨ 'ሚዛን' title with blue/purple gradient
+✨ Glassmorphic search bar (frosted glass)
+✨ 4 Quick action cards
+✨ Featured documents carousel
+✨ Floating mic button (bottom-right)
+
+
+FULL GUIDE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+mobile/HOW_TO_RUN_IN_VSCODE.md
+
+
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║            🎉 Ready to run! Good luck with demo! 🎓           ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝

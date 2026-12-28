@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Demo Diagnostic Tool</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+        .status.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .result {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .result pre {
+            background: #f1f3f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        button.secondary {
+            background: #6c757d;
+        }
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        button.success {
+            background: #28a745;
+        }
+        button.success:hover {
+            background: #218838;
+        }
+        .error-msg {
+            color: #721c24;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .success-msg {
+            color: #155724;
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .function-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .function-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #dee2e6;
+        }
+        .function-item.exists {
+            border-left: 3px solid #28a745;
+        }
+        .function-item.missing {
+            border-left: 3px solid #dc3545;
+            opacity: 0.5;
+        }
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .instructions h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            🔍 Ethiopian Legal AI Demo Diagnostic
+        </h1>
+        <div class="subtitle">Complete functionality verification tool</div>
+
+        <!-- Test 1: Browser Check -->
+        <div class="test-section">
+            <h2>
+                1️⃣ Browser Compatibility
+                <span id="browser-status" class="status pending">TESTING...</span>
+            </h2>
+            <div id="browser-result" class="result"></div>
+        </div>
+
+        <!-- Test 2: JavaScript Loading -->
+        <div class="test-section">
+            <h2>
+                2️⃣ JavaScript File Loading
+                <span id="js-status" class="status pending">TESTING...</span>
+            </h2>
+            <div id="js-result" class="result"></div>
+        </div>
+
+        <!-- Test 3: Functions Check -->
+        <div class="test-section">
+            <h2>
+                3️⃣ Function Availability (46 Functions)
+                <span id="func-status" class="status pending">TESTING...</span>
+            </h2>
+            <div id="func-result" class="result"></div>
+        </div>
+
+        <!-- Test 4: Data Objects -->
+        <div class="test-section">
+            <h2>
+                4️⃣ Data Objects (Laws, Cases, Lawyers, Documents, Codes)
+                <span id="data-status" class="status pending">TESTING...</span>
+            </h2>
+            <div id="data-result" class="result"></div>
+        </div>
+
+        <!-- Test 5: Interactive Tests -->
+        <div class="test-section">
+            <h2>
+                5️⃣ Interactive Button Tests
+                <span id="interactive-status" class="status pending">MANUAL</span>
+            </h2>
+            <div class="result">
+                <p><strong>Test these buttons manually:</strong></p>
+                <div class="btn-group">
+                    <button onclick="testFunction('toggleTheme')">🌙 Dark Mode</button>
+                    <button onclick="testFunction('toggleLangDropdown')">🌍 Language</button>
+                    <button onclick="testFunction('showLaws')">📜 Laws</button>
+                    <button onclick="testFunction('showCases')">⚖️ Cases</button>
+                    <button onclick="testFunction('showLawyers')">👨‍⚖️ Lawyers</button>
+                    <button onclick="testFunction('showAIAdvice')">🤖 AI Advice</button>
+                    <button onclick="testFunction('startVoiceSearch')">🎤 Voice</button>
+                </div>
+                <div id="interactive-result" style="margin-top: 15px;"></div>
+            </div>
+        </div>
+
+        <!-- Test 6: Open Demo -->
+        <div class="test-section">
+            <h2>
+                6️⃣ Open Actual Demo
+            </h2>
+            <div class="result">
+                <p>Open the main demo in a new tab:</p>
+                <div class="btn-group">
+                    <button class="success" onclick="openDemo()">🚀 Open mobile-demo-enhanced.html</button>
+                    <button class="secondary" onclick="openConsoleInstructions()">📋 Show Console Instructions</button>
+                </div>
+                <div id="console-instructions" style="display: none; margin-top: 15px;">
+                    <div class="instructions">
+                        <h3>🔧 How to Check Browser Console:</h3>
+                        <ol>
+                            <li>Open the demo file</li>
+                            <li>Press <strong>F12</strong> (or Right-click → Inspect)</li>
+                            <li>Click the <strong>Console</strong> tab</li>
+                            <li>Look for RED error messages</li>
+                            <li>If you see errors, copy them and share with me</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="test-section" style="border-left-color: #28a745;">
+            <h2>
+                📊 Diagnostic Summary
+            </h2>
+            <div id="summary-result" class="result"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Required functions from app.js
+        const requiredFunctions = [
+            'toggleTheme', 'setLanguage', 'toggleLangDropdown', 'toggleCodeDropdown',
+            'startVoiceSearch', 'stopVoiceSearch', 'performSearch', 'showSearchResults',
+            'showLaws', 'showCases', 'showLawyers', 'showDocuments',
+            'showCodeSection', 'showCodeDetail', 'showRelatedLawyers',
+            'showAIAdvice', 'getAIAdvice', 'showSaved', 'removeFromSaved',
+            'showProfile', 'showSettings', 'showNotifications', 'showLanguageSettings',
+            'showHelpSupport', 'showAbout', 'navigateTo', 'goHome',
+            'saveItem', 'handleSearch', 'initAnimatedBackground'
+        ];
+
+        const requiredData = [
+            'lawsData', 'casesData', 'lawyersData', 'documentsData', 
+            'ethiopianCodes', 'translations', 'currentLanguage'
+        ];
+
+        let testResults = {
+            browser: false,
+            js: false,
+            functions: false,
+            data: false
+        };
+
+        // Test 1: Browser Check
+        function testBrowser() {
+            const browserResult = document.getElementById('browser-result');
+            const browserStatus = document.getElementById('browser-status');
+            
+            const info = {
+                userAgent: navigator.userAgent,
+                language: navigator.language,
+                platform: navigator.platform,
+                cookiesEnabled: navigator.cookieEnabled,
+                onLine: navigator.onLine
+            };
+
+            const browser = getBrowserInfo();
+            
+            browserResult.innerHTML = `
+                <div class="success-msg">✅ Browser detected successfully</div>
+                <pre>${JSON.stringify({browser, ...info}, null, 2)}</pre>
+            `;
+            browserStatus.textContent = 'PASS';
+            browserStatus.className = 'status pass';
+            testResults.browser = true;
+            updateSummary();
+        }
+
+        function getBrowserInfo() {
+            const ua = navigator.userAgent;
+            if (ua.indexOf('Chrome') > -1) return 'Chrome';
+            if (ua.indexOf('Firefox') > -1) return 'Firefox';
+            if (ua.indexOf('Safari') > -1) return 'Safari';
+            if (ua.indexOf('Edge') > -1) return 'Edge';
+            return 'Unknown';
+        }
+
+        // Test 2: JavaScript Loading
+        function testJSLoading() {
+            const jsResult = document.getElementById('js-result');
+            const jsStatus = document.getElementById('js-status');
+            
+            const scriptTag = document.querySelector('script[src="app.js"]');
+            
+            if (scriptTag) {
+                jsResult.innerHTML = `
+                    <div class="success-msg">✅ app.js script tag found and loaded</div>
+                    <p><strong>Script source:</strong> ${scriptTag.src || 'app.js'}</p>
+                `;
+                jsStatus.textContent = 'PASS';
+                jsStatus.className = 'status pass';
+                testResults.js = true;
+            } else {
+                jsResult.innerHTML = `
+                    <div class="error-msg">❌ app.js script tag NOT found</div>
+                `;
+                jsStatus.textContent = 'FAIL';
+                jsStatus.className = 'status fail';
+            }
+            updateSummary();
+        }
+
+        // Test 3: Functions Check
+        function testFunctions() {
+            const funcResult = document.getElementById('func-result');
+            const funcStatus = document.getElementById('func-status');
+            
+            let found = [];
+            let missing = [];
+            
+            requiredFunctions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    found.push(funcName);
+                } else {
+                    missing.push(funcName);
+                }
+            });
+            
+            const html = `
+                <p><strong>Found:</strong> ${found.length} / ${requiredFunctions.length}</p>
+                <p><strong>Missing:</strong> ${missing.length}</p>
+                <div class="function-list">
+                    ${requiredFunctions.map(func => `
+                        <div class="function-item ${typeof window[func] === 'function' ? 'exists' : 'missing'}">
+                            ${typeof window[func] === 'function' ? '✅' : '❌'} ${func}()
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            funcResult.innerHTML = html;
+            
+            if (missing.length === 0) {
+                funcStatus.textContent = 'PASS';
+                funcStatus.className = 'status pass';
+                testResults.functions = true;
+            } else {
+                funcStatus.textContent = `FAIL (${missing.length} missing)`;
+                funcStatus.className = 'status fail';
+            }
+            updateSummary();
+        }
+
+        // Test 4: Data Objects
+        function testData() {
+            const dataResult = document.getElementById('data-result');
+            const dataStatus = document.getElementById('data-status');
+            
+            let found = [];
+            let missing = [];
+            let counts = {};
+            
+            requiredData.forEach(dataName => {
+                if (typeof window[dataName] !== 'undefined') {
+                    found.push(dataName);
+                    if (Array.isArray(window[dataName])) {
+                        counts[dataName] = window[dataName].length + ' items';
+                    } else if (typeof window[dataName] === 'object') {
+                        counts[dataName] = Object.keys(window[dataName]).length + ' keys';
+                    } else {
+                        counts[dataName] = typeof window[dataName];
+                    }
+                } else {
+                    missing.push(dataName);
+                }
+            });
+            
+            const html = `
+                <p><strong>Found:</strong> ${found.length} / ${requiredData.length}</p>
+                ${found.length > 0 ? `
+                    <div style="margin-top: 10px;">
+                        ${found.map(name => `
+                            <div style="padding: 5px 0;">
+                                ✅ <strong>${name}:</strong> ${counts[name]}
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+                ${missing.length > 0 ? `
+                    <div class="error-msg" style="margin-top: 10px;">
+                        ❌ Missing: ${missing.join(', ')}
+                    </div>
+                ` : ''}
+            `;
+            
+            dataResult.innerHTML = html;
+            
+            if (missing.length === 0) {
+                dataStatus.textContent = 'PASS';
+                dataStatus.className = 'status pass';
+                testResults.data = true;
+            } else {
+                dataStatus.textContent = `FAIL (${missing.length} missing)`;
+                dataStatus.className = 'status fail';
+            }
+            updateSummary();
+        }
+
+        // Test interactive function
+        function testFunction(funcName) {
+            const result = document.getElementById('interactive-result');
+            
+            if (typeof window[funcName] === 'function') {
+                try {
+                    window[funcName]();
+                    result.innerHTML = `<div class="success-msg">✅ ${funcName}() executed successfully!</div>`;
+                    setTimeout(() => {
+                        result.innerHTML += '<p style="margin-top:10px;">Check the main page or console for results.</p>';
+                    }, 1000);
+                } catch (error) {
+                    result.innerHTML = `<div class="error-msg">❌ ${funcName}() threw error: ${error.message}</div>`;
+                }
+            } else {
+                result.innerHTML = `<div class="error-msg">❌ ${funcName}() not found</div>`;
+            }
+        }
+
+        // Open demo
+        function openDemo() {
+            window.open('mobile-demo-enhanced.html', '_blank');
+        }
+
+        function openConsoleInstructions() {
+            const elem = document.getElementById('console-instructions');
+            elem.style.display = elem.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Update summary
+        function updateSummary() {
+            const summary = document.getElementById('summary-result');
+            const passed = Object.values(testResults).filter(v => v).length;
+            const total = Object.keys(testResults).length;
+            
+            const percentage = Math.round((passed / total) * 100);
+            
+            let statusColor = '#28a745';
+            let statusText = 'All tests passed! ✅';
+            
+            if (percentage < 100) {
+                statusColor = '#ffc107';
+                statusText = 'Some tests failed ⚠️';
+            }
+            if (percentage < 50) {
+                statusColor = '#dc3545';
+                statusText = 'Major issues detected ❌';
+            }
+            
+            summary.innerHTML = `
+                <div style="background: ${statusColor}; color: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <h3 style="margin-bottom: 5px;">${statusText}</h3>
+                    <p style="font-size: 24px; margin: 0;"><strong>${passed} / ${total}</strong> tests passed (${percentage}%)</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                    ${Object.entries(testResults).map(([test, passed]) => `
+                        <div style="padding: 10px; background: ${passed ? '#d4edda' : '#f8d7da'}; border-radius: 5px; text-align: center;">
+                            <div style="font-size: 20px;">${passed ? '✅' : '❌'}</div>
+                            <div style="font-size: 12px; text-transform: uppercase; font-weight: bold;">${test}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                ${percentage === 100 ? `
+                    <div style="margin-top: 20px; padding: 15px; background: #e7f3ff; border-radius: 8px;">
+                        <p><strong>🎉 All diagnostic tests passed!</strong></p>
+                        <p style="margin-top: 10px;">Your demo should be fully functional. Click "Open mobile-demo-enhanced.html" above to test the actual interface.</p>
+                        <p style="margin-top: 10px; font-size: 12px; color: #666;">If buttons still don't work in the demo, press F12 and check the Console tab for JavaScript errors.</p>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // Run all tests on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testBrowser();
+                testJSLoading();
+                testFunctions();
+                testData();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

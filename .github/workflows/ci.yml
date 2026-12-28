@@ -1,0 +1,213 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Backend unit tests (no DB needed) ──────────────────────────────────────
+  backend-unit:
+    name: Backend unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m pytest tests/test_units.py -v
+
+  # ── Backend integration tests (PostgreSQL + pgvector) ──────────────────────
+  backend-integration:
+    name: Backend integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: legal
+          POSTGRES_PASSWORD: legal
+          POSTGRES_DB: legal_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U legal -d legal_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Tesseract (for OCR tests)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-amh
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest httpx
+
+      - name: Run integration tests
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://legal:legal@localhost:5432/legal_test
+          SECRET_KEY: ci-only-test-secret
+          ADMIN_EMAIL: admin@test.et
+          ADMIN_PASSWORD: TestAdmin99!
+          SEED_DEMO: "false"
+          EMBEDDING_BACKEND: local
+          ASR_BACKEND: "none"
+          UPLOAD_DIR: /tmp/mizan_ci_uploads
+        run: python -m pytest tests/test_integration.py -v --tb=short
+
+  # ── TypeScript type-check ───────────────────────────────────────────────────
+  web-typecheck:
+    name: Web TypeScript check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+  # ── Next.js production build ────────────────────────────────────────────────
+  web-build:
+    name: Web production build
+    runs-on: ubuntu-latest
+    needs: web-typecheck
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npm run build
+
+  # ── Flutter mobile build (Android APK) ─────────────────────────────────────
+  mobile-build:
+    name: Flutter Android build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.22.2"
+          channel: stable
+
+      - name: Flutter pub get
+        working-directory: mobile
+        run: flutter pub get
+
+      - name: Flutter analyze
+        working-directory: mobile
+        run: flutter analyze --no-pub
+
+      - name: Build APK (debug)
+        working-directory: mobile
+        run: flutter build apk --debug \
+          --dart-define=API_BASE_URL=http://10.0.2.2:8000
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mizan-debug-apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+
+  # ── Docker Compose smoke test ───────────────────────────────────────────────
+  docker-smoke:
+    name: Docker Compose smoke test
+    runs-on: ubuntu-latest
+    needs: [backend-unit, web-typecheck]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build images
+        run: docker compose build --parallel
+
+      - name: Start services
+        run: |
+          docker compose up -d
+          sleep 30
+
+      - name: Health check — backend
+        run: |
+          curl --fail --retry 10 --retry-delay 3 --retry-connrefused \
+            http://localhost:8000/health
+
+      - name: Health check — web
+        run: |
+          curl --fail --retry 10 --retry-delay 3 --retry-connrefused \
+            http://localhost:3000
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Button Test - Ethiopian Legal AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #667eea; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            display: none;
+        }
+        .error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Ethiopian Legal AI - Button Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Basic Functions</h2>
+        <button onclick="testBasic()">Test Console.log</button>
+        <button onclick="alert('Alert works!')">Test Alert</button>
+        <div id="basic-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test App.js Functions</h2>
+        <button onclick="testAppFunctions()">Check if app.js loaded</button>
+        <div id="app-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Open Main Demo</h2>
+        <button onclick="openDemo()">Open mobile-demo-enhanced.html</button>
+        <p>Click this to open the actual demo in a new tab</p>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Manual Test Instructions</h2>
+        <ol>
+            <li>Open the demo file: <code>mobile-demo-enhanced.html</code></li>
+            <li>Press <strong>F12</strong> to open Developer Tools</li>
+            <li>Click the <strong>Console</strong> tab</li>
+            <li>Look for any <span style="color:red">RED errors</span></li>
+            <li>Test buttons:
+                <ul>
+                    <li>Click language dropdown (top right)</li>
+                    <li>Click dark mode toggle (moon icon)</li>
+                    <li>Click any feature card</li>
+                    <li>Click "Laws" or "Cases" buttons</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function testBasic() {
+            console.log('Basic test working!');
+            document.getElementById('basic-result').innerHTML = '✅ Console.log works! Check browser console (F12)';
+            document.getElementById('basic-result').style.display = 'block';
+        }
+
+        function testAppFunctions() {
+            const result = document.getElementById('app-result');
+            result.style.display = 'block';
+            
+            // Check if functions exist
+            const functions = [
+                'showLaws', 'showCases', 'showLawyers', 'showDocuments',
+                'toggleTheme', 'setLanguage', 'startVoiceSearch',
+                'showAIAdvice', 'showCodeSection', 'showProfile'
+            ];
+            
+            let missing = [];
+            let found = [];
+            
+            functions.forEach(func => {
+                if (typeof window[func] === 'function') {
+                    found.push(func);
+                } else {
+                    missing.push(func);
+                }
+            });
+            
+            if (missing.length === 0) {
+                result.innerHTML = `✅ <strong>Success!</strong> All ${found.length} functions loaded from app.js<br><br>Functions found: ${found.join(', ')}`;
+                result.classList.remove('error');
+            } else {
+                result.innerHTML = `❌ <strong>Error!</strong> ${missing.length} functions missing from app.js<br><br>Missing: ${missing.join(', ')}<br><br>Found: ${found.join(', ')}`;
+                result.classList.add('error');
+            }
+        }
+
+        function openDemo() {
+            window.open('mobile-demo-enhanced.html', '_blank');
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('🧪 Testing app.js loading...');
+                testAppFunctions();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

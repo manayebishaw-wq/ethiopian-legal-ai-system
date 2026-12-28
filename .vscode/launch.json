@@ -1,0 +1,172 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    // ── 1. FastAPI backend ─────────────────────────────────────────────────
+    {
+      "name": "🐍 Backend (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--reload",
+        "--host", "0.0.0.0",
+        "--port", "8000"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      },
+      "jinja": true,
+      "justMyCode": false,
+      "console": "integratedTerminal"
+    },
+
+    // ── 2. Next.js web frontend ────────────────────────────────────────────
+    {
+      "name": "🌐 Web (Next.js)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/web",
+      "env": {
+        "NEXT_PUBLIC_API_URL": "http://localhost:8000"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Local:\\s+(http://\\S+)",
+        "uriFormat": "%s"
+      },
+      "console": "integratedTerminal"
+    },
+
+    // ── 3. Flutter mobile (Android emulator) ──────────────────────────────
+    {
+      "name": "📱 Mobile (Flutter Android)",
+      "type": "dart",
+      "request": "launch",
+      "program": "${workspaceFolder}/mobile/lib/main.dart",
+      "cwd": "${workspaceFolder}/mobile",
+      "args": [
+        "--dart-define=API_BASE_URL=http://10.0.2.2:8000"
+      ],
+      "flutterMode": "debug"
+    },
+
+    // ── 4. Flutter mobile (iOS simulator) ─────────────────────────────────
+    {
+      "name": "📱 Mobile (Flutter iOS)",
+      "type": "dart",
+      "request": "launch",
+      "program": "${workspaceFolder}/mobile/lib/main.dart",
+      "cwd": "${workspaceFolder}/mobile",
+      "args": [
+        "--dart-define=API_BASE_URL=http://localhost:8000"
+      ],
+      "flutterMode": "debug"
+    },
+
+    // ── 5. Backend unit tests ──────────────────────────────────────────────
+    {
+      "name": "🧪 Unit Tests (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests/test_units.py",
+        "-v",
+        "--tb=short"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      },
+      "console": "integratedTerminal"
+    },
+
+    // ── 6. Backend integration tests (needs docker compose up db redis) ───
+    {
+      "name": "🧪 Integration Tests (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests/test_integration.py",
+        "-v",
+        "--tb=short"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend",
+        "TEST_DATABASE_URL": "postgresql+psycopg://legal:legal@localhost:5432/legal_test"
+      },
+      "console": "integratedTerminal"
+    },
+
+    // ── 7. OCR pipeline script ─────────────────────────────────────────────
+    {
+      "name": "🔍 OCR Pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/ocr_pipeline.py",
+      "args": ["${input:ocrFile}"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      },
+      "console": "integratedTerminal"
+    },
+
+    // ── 8. Bulk ingest script ──────────────────────────────────────────────
+    {
+      "name": "📥 Bulk Ingest Dataset",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/bulk_ingest.py",
+      "args": ["${input:datasetDir}", "--workers", "2"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      },
+      "console": "integratedTerminal"
+    }
+  ],
+
+  // ── Compound configurations (run multiple at once) ─────────────────────
+  "compounds": [
+    {
+      "name": "🚀 Full Stack (Backend + Web)",
+      "configurations": [
+        "🐍 Backend (FastAPI)",
+        "🌐 Web (Next.js)"
+      ],
+      "stopAll": true,
+      "presentation": {
+        "hidden": false,
+        "group": "Full Stack",
+        "order": 1
+      }
+    }
+  ],
+
+  // ── Input prompts ──────────────────────────────────────────────────────
+  "inputs": [
+    {
+      "id": "ocrFile",
+      "type": "promptString",
+      "description": "Path to PDF or image file for OCR",
+      "default": "data/sample.pdf"
+    },
+    {
+      "id": "datasetDir",
+      "type": "promptString",
+      "description": "Path to dataset directory",
+      "default": "data/"
+    }
+  ]
+}

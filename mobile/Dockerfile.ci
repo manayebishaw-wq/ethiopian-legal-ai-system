@@ -1,0 +1,18 @@
+# ── Flutter CI build image for Android APK ──────────────────────────────────
+# Usage:
+#   docker build -f Dockerfile.ci -t mizan-mobile .
+#   docker run --rm -v $(pwd)/build:/app/build mizan-mobile
+#
+# The resulting APK is at build/app/outputs/flutter-apk/app-release.apk
+
+FROM ghcr.io/cirruslabs/flutter:3.22.2
+
+WORKDIR /app
+COPY . .
+
+# Configure API base URL at build time
+ARG API_BASE_URL=http://10.0.2.2:8000
+
+RUN flutter pub get
+RUN flutter build apk --release \
+    --dart-define=API_BASE_URL=${API_BASE_URL}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Button Click Test - Ethiopian Legal AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .test-card h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+        .result-box h2 {
+            margin-bottom: 10px;
+        }
+        #resultContent {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            min-height: 60px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .success {
+            color: #50fa7b;
+            font-weight: bold;
+        }
+        .error {
+            color: #ff5555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Ethiopian Legal AI - Interactive Button Test</h1>
+        
+        <div class="test-grid">
+            <!-- Test Card 1: Theme & Language -->
+            <div class="test-card">
+                <h3>🎨 Theme & Language</h3>
+                <button onclick="testButton('toggleTheme')">🌙 Toggle Dark Mode</button>
+                <button onclick="testButton('setLanguage', 'am')">🇪🇹 አማርኛ</button>
+                <button onclick="testButton('setLanguage', 'en')">🇬🇧 English</button>
+                <button onclick="testButton('toggleLangDropdown')">📋 Language Dropdown</button>
+            </div>
+
+            <!-- Test Card 2: Content -->
+            <div class="test-card">
+                <h3>📚 Content Sections</h3>
+                <button onclick="testButton('showLaws')">📜 Show Laws</button>
+                <button onclick="testButton('showCases')">⚖️ Show Cases</button>
+                <button onclick="testButton('showLawyers')">👨‍⚖️ Show Lawyers</button>
+                <button onclick="testButton('showDocuments')">📄 Show Documents</button>
+            </div>
+
+            <!-- Test Card 3: Ethiopian Codes -->
+            <div class="test-card">
+                <h3>📖 Ethiopian Codes</h3>
+                <button onclick="testButton('toggleCodeDropdown')">📋 Codes Dropdown</button>
+                <button onclick="testButton('showCodeSection', 'criminal')">⚖️ Criminal Code</button>
+                <button onclick="testButton('showCodeSection', 'civil')">📜 Civil Code</button>
+                <button onclick="testButton('showCodeSection', 'commercial')">🏢 Commercial Code</button>
+            </div>
+
+            <!-- Test Card 4: Search & AI -->
+            <div class="test-card">
+                <h3>🔍 Search & AI</h3>
+                <button onclick="testButton('performSearch', 'ህግ')">🔍 Search Test</button>
+                <button onclick="testButton('startVoiceSearch')">🎤 Voice Search</button>
+                <button onclick="testButton('showAIAdvice')">🤖 AI Legal Advice</button>
+                <button onclick="testButton('handleSearch')">📝 Handle Search</button>
+            </div>
+
+            <!-- Test Card 5: User Features -->
+            <div class="test-card">
+                <h3>👤 User Features</h3>
+                <button onclick="testButton('showSaved')">❤️ Show Saved</button>
+                <button onclick="testButton('showProfile')">👤 Show Profile</button>
+                <button onclick="testButton('showSettings')">⚙️ Show Settings</button>
+                <button onclick="testButton('showNotifications')">🔔 Notifications</button>
+            </div>
+
+            <!-- Test Card 6: Navigation -->
+            <div class="test-card">
+                <h3>🧭 Navigation</h3>
+                <button onclick="testButton('goHome')">🏠 Go Home</button>
+                <button onclick="testButton('navigateTo', 'search')">🔍 Navigate Search</button>
+                <button onclick="testButton('navigateTo', 'saved')">❤️ Navigate Saved</button>
+                <button onclick="testButton('navigateTo', 'profile')">👤 Navigate Profile</button>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h2>📊 Test Results</h2>
+            <div id="resultContent">Click any button above to test its functionality...</div>
+        </div>
+
+        <div class="result-box" style="margin-top: 20px;">
+            <h2>🚀 Open Actual Demo</h2>
+            <button onclick="window.open('mobile-demo-enhanced.html', '_blank')" 
+                    style="background: #50fa7b; color: #1e1e1e;">
+                Open mobile-demo-enhanced.html
+            </button>
+        </div>
+    </div>
+
+    <!-- Load app.js -->
+    <script src="app.js"></script>
+
+    <script>
+        let testCount = 0;
+        let passCount = 0;
+        let failCount = 0;
+
+        function testButton(functionName, ...args) {
+            testCount++;
+            const resultDiv = document.getElementById('resultContent');
+            
+            // Check if function exists
+            if (typeof window[functionName] !== 'function') {
+                failCount++;
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        ❌ TEST #${testCount} FAILED<br>
+                        Function: ${functionName}()<br>
+                        Error: Function not found<br>
+                        Status: ${passCount} passed, ${failCount} failed
+                    </div>
+                `;
+                return;
+            }
+
+            // Try to execute the function
+            try {
+                const result = window[functionName](...args);
+                passCount++;
+                
+                let argsStr = args.length > 0 ? ` with args: ${JSON.stringify(args)}` : '';
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        ✅ TEST #${testCount} PASSED<br>
+                        Function: ${functionName}()${argsStr}<br>
+                        Status: Successfully executed<br>
+                        Total: ${passCount} passed, ${failCount} failed
+                    </div>
+                `;
+                
+                // If result is returned, show it
+                if (result !== undefined) {
+                    resultDiv.innerHTML += `<br>Return value: ${JSON.stringify(result).substring(0, 100)}`;
+                }
+                
+            } catch (error) {
+                failCount++;
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        ❌ TEST #${testCount} FAILED<br>
+                        Function: ${functionName}()<br>
+                        Error: ${error.message}<br>
+                        Status: ${passCount} passed, ${failCount} failed
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-check on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const resultDiv = document.getElementById('resultContent');
+                
+                // Check critical functions
+                const criticalFunctions = [
+                    'showLaws', 'showCases', 'showLawyers', 'showDocuments',
+                    'toggleTheme', 'setLanguage', 'showAIAdvice', 'startVoiceSearch'
+                ];
+                
+                let found = 0;
+                let missing = [];
+                
+                criticalFunctions.forEach(func => {
+                    if (typeof window[func] === 'function') {
+                        found++;
+                    } else {
+                        missing.push(func);
+                    }
+                });
+                
+                if (found === criticalFunctions.length) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ ALL ${criticalFunctions.length} CRITICAL FUNCTIONS LOADED!<br>
+                            app.js is working correctly.<br>
+                            Click any button above to test functionality.
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            ⚠️ WARNING: ${missing.length} function(s) missing<br>
+                            Found: ${found}/${criticalFunctions.length}<br>
+                            Missing: ${missing.join(', ')}
+                        </div>
+                    `;
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

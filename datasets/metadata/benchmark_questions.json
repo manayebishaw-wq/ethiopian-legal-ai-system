@@ -1,0 +1,35 @@
+{
+  "description": "Manually curated Ethiopian legal retrieval benchmark covering English and Amharic queries. Expected proclamation numbers reference the clearly-marked demonstration records bundled in seed.py until authentic official PDFs are imported.",
+  "queries": [
+    {
+      "id": "en-1",
+      "language": "en",
+      "question": "What identifies a proclamation in the Federal Negarit Gazeta?",
+      "expected_proclamation_numbers": ["DEMO-1000/2024"]
+    },
+    {
+      "id": "en-2",
+      "language": "en",
+      "question": "What fields are used for supreme court judgment case information retrieval?",
+      "expected_proclamation_numbers": ["DEMO-JUD-22/2023"]
+    },
+    {
+      "id": "en-3",
+      "language": "en",
+      "question": "Which body issues a regulation under the regulation checklist?",
+      "expected_proclamation_numbers": ["DEMO-300/2021"]
+    },
+    {
+      "id": "am-1",
+      "language": "am",
+      "question": "አዋጅ በፌዴራል ነጋሪት ጋዜጣ እንዴት ይመዘገባል?",
+      "expected_proclamation_numbers": ["DEMO-2000/2022"]
+    },
+    {
+      "id": "am-2",
+      "language": "am",
+      "question": "የድምፅ ፍለጋ እንዴት ይሠራል?",
+      "expected_proclamation_numbers": ["DEMO-2000/2022"]
+    }
+  ]
+}
